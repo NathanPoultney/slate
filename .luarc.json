@@ -1,0 +1,27 @@
+{
+    "$schema": "https://raw.githubusercontent.com/LuaLS/vscode-lua/master/setting/schema.json",
+    "runtime": {
+        "version": "Lua 5.5",
+        "path": ["?.lua", "?/main.lua"],
+        "pathStrict": true
+    },
+    "workspace": {
+        "checkThirdParty": false,
+        "library": ["lua/library"],
+        "ignoreDir": ["build", "bin"]
+    },
+    "diagnostics": {
+        "globals": ["slate"]
+    },
+    "completion": {
+        "callSnippet": "Replace",
+        "showWord": "Disable",
+        "autoRequire": false
+    },
+    "hint": {
+        "setType": true
+    },
+    "type": {
+        "weakUnionCheck": true
+    }
+}

@@ -1,0 +1,175 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "SpriteData",
+    "description": "Definition file for a 2D sprite, animation sheet, or 9-slice panel.",
+    "type": "object",
+    "required": ["file"],
+    "properties": {
+        "$schema": {
+            "type": "string",
+            "description": "Path or URL to the JSON schema definition file."
+        },
+        "file": {
+            "type": "string",
+            "description": "Resource identifier or relative path to the image file (e.g. 'textures/hero.png' resolves to '<current_mod>:textures/hero.png', or 'base:textures/hero.png')."
+        },
+        "name": {
+            "type": "string",
+            "description": "Optional custom resource identifier override for this sprite. If omitted, the VFS file path without extension is used."
+        },
+        "slice": {
+            "type": "boolean",
+            "default": false,
+            "description": "If true, packs each frame individually into available atlas holes. If false, packs the whole sheet once and offsets child frames."
+        },
+        "speed": {
+            "type": "number",
+            "default": 0,
+            "description": "Default playback speed in frames per second if not specified in animation clips."
+        },
+        "origin": {
+            "$ref": "#/definitions/vector2",
+            "default": [0, 0],
+            "description": "Default origin / pivot point [x, y] in pixels applied to frames that do not specify their own origin."
+        },
+        "frames": {
+            "type": "array",
+            "description": "Array of animation frames with source rectangles and optional per-frame origins. If omitted, uses the full image bounds.",
+            "items": {
+                "$ref": "#/definitions/sprite_frame"
+            }
+        },
+        "animations": {
+            "type": "object",
+            "description": "Named animation clips mapping to frame ranges.",
+            "additionalProperties": {
+                "$ref": "#/definitions/animation_clip"
+            }
+        },
+        "nslice": {
+            "$ref": "#/definitions/nslice_info",
+            "description": "Optional 9-slice or 3-slice panel configuration for scaling and UI deformation."
+        }
+    },
+    "additionalProperties": false,
+    "definitions": {
+        "vector2": {
+            "type": "array",
+            "description": "Two-dimensional vector point represented as [x, y].",
+            "items": { "type": "number" },
+            "minItems": 2,
+            "maxItems": 2
+        },
+        "rectangle": {
+            "type": "object",
+            "required": ["x", "y", "width", "height"],
+            "description": "Sub-rectangle coordinates within the source texture.",
+            "properties": {
+                "x": {
+                    "type": "number",
+                    "description": "X coordinate in pixels."
+                },
+                "y": {
+                    "type": "number",
+                    "description": "Y coordinate in pixels."
+                },
+                "width": {
+                    "type": "number",
+                    "description": "Width in pixels."
+                },
+                "height": {
+                    "type": "number",
+                    "description": "Height in pixels."
+                }
+            },
+            "additionalProperties": false
+        },
+        "sprite_frame": {
+            "type": "object",
+            "required": ["bounds"],
+            "description": "Individual sprite frame definition.",
+            "properties": {
+                "bounds": {
+                    "$ref": "#/definitions/rectangle",
+                    "description": "Source rectangle coordinates inside the raw texture."
+                },
+                "origin": {
+                    "$ref": "#/definitions/vector2",
+                    "description": "Optional custom origin/pivot point [x, y] for this specific frame."
+                }
+            },
+            "additionalProperties": false
+        },
+        "animation_clip": {
+            "type": "object",
+            "required": ["start", "end"],
+            "description": "Named animation sequence specifying start and end frame indices.",
+            "properties": {
+                "start": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Zero-based index of the starting frame."
+                },
+                "end": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Zero-based index of the ending frame (inclusive)."
+                },
+                "fps": {
+                    "type": "number",
+                    "minimum": 0.0,
+                    "description": "Playback frame rate. Falls back to sprite 'speed' or 10.0 if omitted."
+                },
+                "loop": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Whether the animation repeats automatically."
+                }
+            },
+            "additionalProperties": false
+        },
+        "nslice_info": {
+            "type": "object",
+            "description": "9-slice or 3-slice panel border margins and layout style.",
+            "properties": {
+                "left": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "default": 0,
+                    "description": "Left margin inset in pixels."
+                },
+                "top": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "default": 0,
+                    "description": "Top margin inset in pixels."
+                },
+                "right": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "default": 0,
+                    "description": "Right margin inset in pixels."
+                },
+                "bottom": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "default": 0,
+                    "description": "Bottom margin inset in pixels."
+                },
+                "layout": {
+                    "type": "string",
+                    "description": "Slice mode layout style.",
+                    "enum": [
+                        "nine_slice",
+                        "three_patch_vertical",
+                        "three_patch_horizontal",
+                        "vertical",
+                        "horizontal"
+                    ],
+                    "default": "nine_slice"
+                }
+            },
+            "additionalProperties": false
+        }
+    }
+}

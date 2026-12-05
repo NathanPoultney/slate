@@ -1,0 +1,79 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "TilesetData",
+    "description": "Definition file for a 2D tile grid or texture atlas map.",
+    "type": "object",
+    "required": ["file", "tile_width", "tile_height"],
+    "properties": {
+        "$schema": {
+            "type": "string",
+            "description": "Path or URL to the JSON schema definition file."
+        },
+        "file": {
+            "type": "string",
+            "description": "Relative path or resource identifier to the source texture image file (e.g. 'textures/tiles.png')."
+        },
+        "name": {
+            "type": "string",
+            "description": "Optional custom resource identifier override for this tileset."
+        },
+        "tile_width": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Width of each individual tile in pixels."
+        },
+        "tile_height": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Height of each individual tile in pixels."
+        },
+        "columns": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Number of tile columns across the sheet. If omitted, computed automatically from image width and margins."
+        },
+        "rows": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Number of tile rows down the sheet. If omitted, computed automatically from image height and margins."
+        },
+        "spacing": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0,
+            "description": "Uniform pixel gap between adjacent tiles (sets both horizontal and vertical spacing)."
+        },
+        "spacing_x": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Horizontal pixel gap between adjacent tile columns."
+        },
+        "spacing_y": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Vertical pixel gap between adjacent tile rows."
+        },
+        "margin": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0,
+            "description": "Uniform outer pixel border margin around the tileset sheet."
+        },
+        "margin_x": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Horizontal outer pixel border margin."
+        },
+        "margin_y": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Vertical outer pixel border margin."
+        },
+        "slice": {
+            "type": "boolean",
+            "default": false,
+            "description": "If true, packs each tile individually into available atlas holes. If false, packs the sheet contiguously."
+        }
+    },
+    "additionalProperties": false
+}

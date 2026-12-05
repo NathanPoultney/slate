@@ -1,0 +1,8 @@
+{
+    "$schema": "../../schema/manifest.schema.json",
+    "id": "com.lxmcf.bunny_mark",
+    "display_name": "Bunnymark",
+    "description": "A simple port of the bunnymark benchmark from raylib",
+    "version": "1.0.0",
+    "author": "lxmcf"
+}

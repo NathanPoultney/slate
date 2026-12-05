@@ -1,0 +1,79 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "ModuleManifest",
+    "description": "Configuration manifest for a module or mod archive.",
+    "type": "object",
+    "required": ["id", "version"],
+    "properties": {
+        "$schema": {
+            "type": "string",
+            "description": "Path or URL to the JSON schema definition file."
+        },
+        "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9_.-]+$",
+            "description": "Unique identifier for the module (e.g. 'com.author.modname', 'overhaul'). Acts as the default resource namespace. Note: 'slate' is reserved."
+        },
+        "version": {
+            "type": "string",
+            "pattern": "^[vV]?\\d+\\.\\d+\\.\\d+(-[a-zA-Z0-9_.-]+)?(\\+[a-zA-Z0-9_.-]+)?$",
+            "description": "Semantic version string of the module (e.g. '1.0.0', 'v1.2.3-beta.1')."
+        },
+        "display_name": {
+            "type": "string",
+            "description": "Human-readable display title for user interfaces."
+        },
+        "author": {
+            "type": "string",
+            "description": "Author, team, or organisation maintaining the module."
+        },
+        "description": {
+            "type": "string",
+            "description": "Short summary of the features and content this module provides."
+        },
+        "tags": {
+            "type": "array",
+            "default": [],
+            "description": "Category tags for UI filtering (e.g. ['content', 'library', 'overhaul']).",
+            "items": {
+                "type": "string"
+            }
+        },
+        "dependencies": {
+            "type": "array",
+            "description": "Hard dependencies required for this module to load successfully.",
+            "default": [],
+            "items": {
+                "$ref": "#/definitions/module_dependency_specification"
+            }
+        },
+        "soft_dependencies": {
+            "type": "array",
+            "description": "Optional dependencies used to ensure correct topological load ordering if present.",
+            "default": [],
+            "items": {
+                "$ref": "#/definitions/module_dependency_specification"
+            }
+        }
+    },
+    "additionalProperties": false,
+    "definitions": {
+        "module_dependency_specification": {
+            "type": "object",
+            "required": ["id", "version"],
+            "properties": {
+                "id": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9_.-]+$",
+                    "description": "Target module identifier."
+                },
+                "version": {
+                    "type": "string",
+                    "pattern": "^(==|=|>=|>|<=|<)?\\s*[vV]?\\d+\\.\\d+\\.\\d+(-[a-zA-Z0-9_.-]+)?(\\+[a-zA-Z0-9_.-]+)?$",
+                    "description": "Semver requirement with optional comparison operator (e.g. '>= 1.2.0', '== 2.0.0', '1.0.0')."
+                }
+            },
+            "additionalProperties": false
+        }
+    }
+}

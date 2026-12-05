@@ -1,0 +1,53 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "SoundData",
+    "description": "Definition file for a sound effect or randomised sound variation group.",
+    "type": "object",
+    "anyOf": [{ "required": ["file"] }, { "required": ["variations"] }],
+    "properties": {
+        "$schema": {
+            "type": "string",
+            "description": "Path or URL to the JSON schema definition file."
+        },
+        "file": {
+            "type": "string",
+            "description": "Relative path or resource identifier to a single audio wave file (e.g. 'sounds/hit.wav')."
+        },
+        "variations": {
+            "type": "array",
+            "description": "List of relative paths or resource identifiers to alternate sound variations chosen at random.",
+            "items": {
+                "type": "string"
+            },
+            "minItems": 1
+        },
+        "name": {
+            "type": "string",
+            "description": "Optional custom resource identifier override for this sound effect."
+        },
+        "group": {
+            "type": "string",
+            "description": "Audio group identifier to route this sound through (e.g. 'sfx', 'combat')."
+        },
+        "volume": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 1.0,
+            "default": 1.0,
+            "description": "Base playback volume level from 0.0 to 1.0."
+        },
+        "pitch": {
+            "type": "number",
+            "minimum": 0.001,
+            "default": 1.0,
+            "description": "Base playback pitch multiplier (1.0 is standard frequency)."
+        },
+        "pitch_variance": {
+            "type": "number",
+            "minimum": 0.0,
+            "default": 0.0,
+            "description": "Random pitch variance range (+/- fraction applied to base pitch on trigger)."
+        }
+    },
+    "additionalProperties": false
+}

@@ -1,0 +1,8 @@
+{
+    "name": "slate",
+    "display": "Slate Engine API",
+    "description": "Auto-complete and type definitions for the Slate engine scripting API.",
+    "author": "Slate",
+    "version": "0.1.0",
+    "hasPlugin": false
+}

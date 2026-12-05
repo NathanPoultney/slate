@@ -1,0 +1,44 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "MusicData",
+    "description": "Definition file for a streamed background music track.",
+    "type": "object",
+    "required": ["file"],
+    "properties": {
+        "$schema": {
+            "type": "string",
+            "description": "Path or URL to the JSON schema definition file."
+        },
+        "file": {
+            "type": "string",
+            "description": "Relative path or resource identifier to the streamed audio file (e.g. 'music/theme.ogg')."
+        },
+        "name": {
+            "type": "string",
+            "description": "Optional custom resource identifier override for this music track."
+        },
+        "group": {
+            "type": "string",
+            "description": "Audio group identifier to route this music track through (e.g. 'music')."
+        },
+        "volume": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 1.0,
+            "default": 1.0,
+            "description": "Base playback volume level from 0.0 to 1.0."
+        },
+        "pitch": {
+            "type": "number",
+            "minimum": 0.001,
+            "default": 1.0,
+            "description": "Base playback pitch multiplier (1.0 is standard frequency)."
+        },
+        "loop": {
+            "type": "boolean",
+            "default": true,
+            "description": "Whether the music stream loops continuously when reaching the end of the track."
+        }
+    },
+    "additionalProperties": false
+}

@@ -1,0 +1,83 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "TerminalTheme",
+    "description": "Definition file for a Slate developer terminal colour theme. Omitted properties inherit from the default terminal theme.",
+    "type": "object",
+    "properties": {
+        "$schema": {
+            "type": "string",
+            "description": "Path or URL to the JSON schema definition file."
+        },
+        "panel_background": {
+            "$ref": "#/definitions/colour",
+            "description": "Background fill colour of the terminal panel."
+        },
+        "border": {
+            "$ref": "#/definitions/colour",
+            "description": "Top border line colour separating the terminal panel from the viewport."
+        },
+        "divider": {
+            "$ref": "#/definitions/colour",
+            "description": "Horizontal divider colour separating the log history from the input bar."
+        },
+        "prompt": {
+            "$ref": "#/definitions/colour",
+            "description": "Colour of the VFS working directory prompt (e.g. 'slate:/ >') and echoed command prompts."
+        },
+        "input_text": {
+            "$ref": "#/definitions/colour",
+            "description": "Colour of typed command input and log message text."
+        },
+        "cursor": {
+            "$ref": "#/definitions/colour",
+            "description": "Colour of the blinking text caret in the input bar."
+        },
+        "timestamp": {
+            "$ref": "#/definitions/colour",
+            "description": "Colour of optional log entry timestamps."
+        },
+        "location": {
+            "$ref": "#/definitions/colour",
+            "description": "Colour of optional source file and line number suffixes."
+        },
+        "scroll_badge": {
+            "$ref": "#/definitions/colour",
+            "description": "Colour of the '[Scroll +N]' indicator badge when scrolled up."
+        }
+    },
+    "additionalProperties": false,
+    "definitions": {
+        "colour": {
+            "type": "string",
+            "description": "Hex colour (#RGB, #RGBA, #RRGGBB, #RRGGBBAA) or a built-in Slate colour name.",
+            "anyOf": [
+                {
+                    "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$"
+                },
+                {
+                    "enum": [
+                        "blank",
+                        "white",
+                        "black",
+                        "red",
+                        "green",
+                        "blue",
+                        "yellow",
+                        "orange",
+                        "purple",
+                        "grey",
+                        "light_grey",
+                        "dark_grey",
+                        "gold",
+                        "pink",
+                        "cornflower_blue",
+                        "fuchsia",
+                        "slate",
+                        "light_slate",
+                        "dark_slate"
+                    ]
+                }
+            ]
+        }
+    }
+}

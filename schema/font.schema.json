@@ -1,0 +1,47 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "FontData",
+    "description": "Definition file for a TrueType/OpenType font packed into the texture atlas.",
+    "type": "object",
+    "required": ["file"],
+    "properties": {
+        "$schema": {
+            "type": "string",
+            "description": "Path or URL to the JSON schema definition file."
+        },
+        "file": {
+            "type": "string",
+            "description": "Relative path or resource identifier to the TrueType (.ttf) font file."
+        },
+        "name": {
+            "type": "string",
+            "description": "Optional custom resource identifier override for this font."
+        },
+        "size": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 30,
+            "description": "Base rasterised pixel height for rendered glyphs."
+        },
+        "spacing": {
+            "type": "number",
+            "default": 2.0,
+            "description": "Default horizontal spacing in pixels between consecutive glyphs."
+        },
+        "line_height": {
+            "type": "number",
+            "minimum": 0.0,
+            "description": "Explicit vertical line height override in pixels. If omitted, computed from font font metrics."
+        },
+        "glyphs": {
+            "type": "string",
+            "description": "Custom set of Unicode codepoint characters to rasterise into the atlas. If omitted, defaults to standard printable ASCII."
+        },
+        "slice": {
+            "type": "boolean",
+            "default": false,
+            "description": "If true, packs each glyph individually into available atlas holes. If false, packs the rasterised sheet contiguously."
+        }
+    },
+    "additionalProperties": false
+}

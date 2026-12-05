@@ -1,0 +1,48 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "ShaderData",
+    "description": "Definition file for a GPU shader pipeline, accepting combined GLSL files or discrete stage files.",
+    "type": "object",
+    "anyOf": [{ "required": ["file"] }, { "required": ["stages"] }],
+    "properties": {
+        "$schema": {
+            "type": "string",
+            "description": "Path or URL to the JSON schema definition file."
+        },
+        "file": {
+            "type": "string",
+            "description": "Relative path or resource identifier to a combined GLSL shader file containing '#shader vertex' and '#shader fragment' stage directives."
+        },
+        "stages": {
+            "$ref": "#/definitions/shader_stages",
+            "description": "Discrete shader stage files for vertex and fragment compilation."
+        },
+        "name": {
+            "type": "string",
+            "description": "Optional custom resource identifier override for this shader."
+        },
+        "is_lighting": {
+            "type": "boolean",
+            "default": false,
+            "description": "If true, automatically hooks standard view position, model matrix, and normal matrix locations for scene lighting calculations."
+        }
+    },
+    "additionalProperties": false,
+    "definitions": {
+        "shader_stages": {
+            "type": "object",
+            "anyOf": [{ "required": ["vertex"] }, { "required": ["fragment"] }],
+            "properties": {
+                "vertex": {
+                    "type": "string",
+                    "description": "Relative path or resource identifier to the vertex shader source code file."
+                },
+                "fragment": {
+                    "type": "string",
+                    "description": "Relative path or resource identifier to the fragment shader source code file."
+                }
+            },
+            "additionalProperties": false
+        }
+    }
+}
